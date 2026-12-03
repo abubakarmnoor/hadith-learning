@@ -16,7 +16,7 @@ app.engine('hbs', engine({
 
 app.set('view engine', 'hbs');
 app.set('views', './views');
-app.use(express.static(path.join(__dirname, 'views')));
+app.use(express.static(path.join(__dirname, 'public')));
 
 i18n.configure({
   locales: ['en', 'ms', 'id'],
@@ -90,7 +90,20 @@ app.get('/contact', (req, res) => {
     });
     
 });
-
+app.get('/books', (req, res) => {
+    
+    res.render('books', {
+      title: 'Books | Hadith Learning'   
+    });
+    
+});
+app.get('/biography', (req, res) => {
+    
+    res.render('biography', {
+      title: 'Biography | Hadith Learning'   
+    });
+    
+});
 app.use((req, res) => {
   res.status(404).render('404', { title: 'Page Not Found' });
 
